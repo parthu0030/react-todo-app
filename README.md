@@ -1,12 +1,64 @@
-# React + Vite
+# React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A todo list built with React that keeps your tasks in the browser, so they are still there after a page refresh.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+![Status](https://img.shields.io/badge/status-learning%20project-lightgrey?style=flat)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## Expanding the ESLint configuration
+Practice project for React state management with the **Context API**. Todos live in a single
+`useState` array in `App.jsx` and are shared with the form and list components through a
+`TodoContext` provider and a custom `useTodo()` hook instead of prop drilling.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+- Add, edit, delete and complete todos
+- Inline editing: the edit button turns the row into an input, then saves on the second click
+- Completed todos are struck through, recoloured and locked from editing
+- Todos are saved to `localStorage` and restored on load
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| UI | React 19 (function components, hooks) |
+| State | React Context API + `useState` / `useEffect` |
+| Styling | Tailwind CSS 4 |
+| Build | Vite 7, ESLint 9 |
+
+## Project Structure
+
+```text
+src/
+├── App.jsx                  # todo state, CRUD handlers, localStorage sync
+├── contexts/TodoContext.js  # context, TodoProvider and useTodo() hook
+└── components/
+    ├── TodoForm.jsx         # input + Add button
+    └── TodoItem.jsx         # checkbox, inline edit, delete
+```
+
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+git clone https://github.com/parthu0030/react-todo-app.git
+cd react-todo-app
+npm install
+npm run dev        # starts Vite on http://localhost:5173
+```
+
+Other scripts: `npm run build` (production build to `dist/`), `npm run preview`, `npm run lint`.
+
+## What I learned
+
+- Creating a context with default values and exposing it through a custom hook
+- Immutable updates of an array of objects (`map` / `filter` with spread)
+- Persisting state with `useEffect` and `localStorage`
+
+---
+
+Built by **Parth Panchal** · [GitHub](https://github.com/parthu0030) · [LinkedIn](https://www.linkedin.com/in/panchal-parth-5414b6320)
